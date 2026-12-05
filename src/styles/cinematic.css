@@ -30,6 +30,8 @@ body::after{content:'';position:fixed;inset:0;background:url('/assets/grain.png'
 .journey-trail,.journey-draw{fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .journey-trail{stroke:#7993b7;stroke-opacity:.18}
 .journey-draw{stroke:var(--mint);stroke-opacity:.65}
+.journey-node{fill:var(--bg);stroke:var(--mint);stroke-opacity:.35;stroke-width:1.5;transition:fill .4s ease,stroke-opacity .4s ease}
+.journey-node.is-read{fill:var(--mint);stroke-opacity:1}
 .eyebrow{transition:text-shadow .5s ease}
 .eyebrow.is-merged{text-shadow:0 0 14px #b3e4bd99}
 .journey-tip{filter:drop-shadow(0 5px 6px #0009)}
