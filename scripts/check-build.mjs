@@ -35,6 +35,8 @@ const home = await readFile(join(root, 'index.html'), 'utf8');
 assert.match(home, /<section[^>]+id="team"/, 'Homepage needs the team section');
 for (const name of ['Kenneth Reyes', 'Julius Linel Patio', 'John Miguel Gutierrez', 'Jhon Leoniel Carnites']) assert.ok(home.includes(name), `Team member missing: ${name}`);
 assert.match(home, /href="https:\/\/github\.com\/Ishidd"/, 'Lead developer GitHub link missing');
+assert.ok(home.indexOf('id="team"') < home.indexOf('id="faq"'), 'Team section must come before the FAQ');
+assert.match(home, /<h2 id="faq-title">FAQs<\/h2>/, 'FAQ heading should read FAQs');
 const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 assert.ok(ld.length >= 1, 'Homepage needs JSON-LD');
 const app = ld.flat().find(item => item['@type'] === 'MobileApplication');

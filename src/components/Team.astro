@@ -1,19 +1,22 @@
 ---
 import { team } from '../data/team';
-const [lead, ...members] = team;
-const initials = (name: string) => name.split(' ').map(part => part[0]).filter((_, i, all) => i === 0 || i === all.length - 1).join('');
 ---
 <section class="team section wrap" id="team" aria-labelledby="team-title">
-  <div class="team-heading reveal"><h2 id="team-title">Built by students, <em>for students.</em></h2><p>ginhawa is a BSCS capstone project by four students at STI College Caloocan.</p></div>
+  <div class="team-heading reveal">
+    <p class="team-eyebrow">Our team</p>
+    <h2 id="team-title">The people behind <em>ginhawa.</em></h2>
+    <p>A team of BSCS students at STI College Caloocan building a calmer space for student wellbeing.</p>
+  </div>
   <ul class="team-list" role="list">
-    <li class="team-card team-lead reveal">
-      <span class="team-monogram" aria-hidden="true">{initials(lead.name)}</span>
-      <div><h3>{lead.name}</h3><p>{lead.role}</p></div>
-      {lead.github && <a class="text-link team-link" href={lead.github} rel="me noopener" target="_blank" aria-label={`${lead.name} on GitHub (opens in a new tab)`}>GitHub <span aria-hidden="true">↗</span></a>}
-    </li>
-    {members.map(member => <li class="team-card reveal">
-      <span class="team-monogram" aria-hidden="true">{initials(member.name)}</span>
-      <div><h3>{member.name}</h3><p>{member.role}</p></div>
+    {team.map(member => <li class="team-card reveal">
+      {member.photo
+        ? <img class="team-avatar" src={member.photo} alt={`Portrait of ${member.name}`} width="104" height="104" loading="lazy" />
+        : <span class="team-avatar team-avatar-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" /><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" /></svg></span>}
+      <h3>{member.name}</h3>
+      <p>{member.role}</p>
+      {member.github && <div class="team-links">
+        <a href={member.github} rel="me noopener" target="_blank" aria-label={`${member.name} on GitHub (opens in a new tab)`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg></a>
+      </div>}
     </li>)}
   </ul>
 </section>

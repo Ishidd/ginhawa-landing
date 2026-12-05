@@ -14,7 +14,7 @@ const title = 'ginhawa | Student Stress Check & Wellbeing App - STI College Calo
 const description = 'ginhawa is a student wellbeing app for STI College Caloocan. Take a stress check, log your daily mood, and get small, guided steps toward a calmer day.';
 // SITE_URL is not set in vercel.json, so fall back to the production address for canonical, social previews and JSON-LD.
 const siteUrl = Astro.site?.href ?? 'https://ginhawa-ph.vercel.app/';
-const person = ({ name, role, github }: (typeof team)[number]) => ({ '@type': 'Person', name, jobTitle: role, ...(github && { sameAs: [github] }) });
+const person = ({ name, role, github, photo }: (typeof team)[number]) => ({ '@type': 'Person', name, jobTitle: role, ...(github && { sameAs: [github] }), ...(photo && { image: new URL(photo, siteUrl).href }) });
 const [lead, ...contributors] = team;
 const structuredData = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'ginhawa', url: siteUrl },
@@ -71,8 +71,8 @@ const structuredData = [
         </>}</div>
       </div>
     </section>
-    <Faq />
     <Team />
+    <Faq />
   </main>
   <Footer />
   <script src="../scripts/cinematic.ts"></script>
