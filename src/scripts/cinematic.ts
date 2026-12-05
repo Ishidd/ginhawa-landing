@@ -211,6 +211,7 @@ const heroPhone = document.querySelector<HTMLElement>('.hero-phone')!;
 let pathLength = 0;
 let mainTop = 0;
 let startY = 0;
+let turnY = 0;
 // Each chapter: its dot (label height) and the bottom of its content.
 let chapters: {dot:number; end:number}[] = [];
 let scrollFrame = 0;
@@ -223,6 +224,8 @@ let journeyTime = 0;
 
 function lengthAtY(y: number) {
   if (pathLength === 0 || y <= startY) return 0;
+  // The spine is straight until the final swing, so distance there is just height.
+  if (y <= turnY) return y - startY;
   let low = 0, high = pathLength;
   for (let i = 0; i < 18; i++) {
     const middle = (low + high) / 2;
@@ -271,7 +274,7 @@ function measure() {
   const textBox = text.getBoundingClientRect();
   const endX = textBox.left - main.getBoundingClientRect().left + textBox.width / 2;
   const endY = layoutBox(heading).y - 44;
-  const turnY = chapters[chapters.length - 1].end;
+  turnY = chapters[chapters.length - 1].end;
   const d = `M ${x} ${startY} V ${turnY} C ${x} ${endY - 20}, ${endX} ${turnY + 10}, ${endX} ${endY}`;
   journey.style.height = `${endY + 40}px`;
   journey.setAttribute('viewBox', `0 0 ${pageWidth} ${endY + 40}`);
