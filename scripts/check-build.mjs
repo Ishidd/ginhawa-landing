@@ -45,6 +45,7 @@ assert.match(home, /<title>[^<]*Student[^<]*STI College Caloocan[^<]*<\/title>/,
 assert.doesNotMatch(home, /therapy|diagnos(?:e|is) your/i);
 assert.doesNotMatch(home, /—/, 'No em dashes in homepage copy');
 await stat(join(root, 'sitemap.xml'));
+for (const match of home.matchAll(/<meta (?:property|name)="(?:og|twitter):(?:image|url)" content="([^"]*)"/g)) assert.match(match[1], /^https:\/\//, 'Social preview URLs must be absolute');
 for (const path of built.filter(file => ['.js', '.html', '.css', '.json'].includes(extname(file)))) {
   const text = await readFile(path, 'utf8');
   assert.doesNotMatch(text, /-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/);
