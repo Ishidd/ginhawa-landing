@@ -20,7 +20,7 @@ export const activities = [
 ];
 
 export const downloadQuestion = {
-  question: 'Can I download GINHAWA now?',
+  question: 'Can I download ginhawa now?',
   answer: apkUrl ? 'Yes. Get the approved Android APK from the download section on this official website. Open the download on your phone and follow Android’s installation prompts. Keep the existing app installed to preserve your data.' : 'The public Android download is on its way. The approved APK and QR code will appear in the download section when it is ready.',
 };
 

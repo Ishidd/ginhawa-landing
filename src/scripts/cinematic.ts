@@ -263,12 +263,14 @@ function measure() {
   const left = mobile ? 14 : Math.max(40, pageWidth * .045);
   const right = pageWidth - left;
   const corridors = mobile
-    ? [right, left, right, left, right, left, left]
-    : [right, columnGap('.purpose-copy', '.assessment-overview'), columnGap('.chika-world', '.chika-copy'), innerWidth > 1100 ? columnGap('.showcase-context', '.showcase-stage') : left, columnGap('.ai-copy', '.ai-visual'), left, left];
+    ? [right, left, right, left, right, left, pageWidth / 2]
+    : [right, columnGap('.purpose-copy', '.assessment-overview'), columnGap('.chika-world', '.chika-copy'), innerWidth > 1100 ? columnGap('.showcase-context', '.showcase-stage') : left, columnGap('.ai-copy', '.ai-visual'), left, pageWidth / 2];
   const boxes = sections.map(section => layoutBox(section));
   stops = sections.map((section, i) => {
     const heading = section.querySelector<HTMLElement>('h1, h2')!;
     const box = layoutBox(heading);
+    // The route ends centred just above the FAQ heading, so Chika rests on top of it.
+    if (i === sections.length - 1) return {x: corridors[i], y: box.y - (mobile ? 28 : 44)};
     return {x: corridors[i], y: box.y + box.height / 2};
   });
   const end = stops[stops.length - 1].y;
