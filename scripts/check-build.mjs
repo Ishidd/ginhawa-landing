@@ -14,7 +14,7 @@ for (const page of pages) {
   const html = await readFile(page, 'utf8');
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${page}: expected one h1`);
   assert.match(html, /name="description"/);
-  assert.doesNotMatch(html, /<script\b(?![^>]*\bsrc=)[^>]*>\s*[^<\s]/i, 'Inline scripts would be blocked by the Vercel CSP');
+  assert.doesNotMatch(html, /<script\b(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>\s*[^<\s]/i, 'Inline scripts would be blocked by the Vercel CSP');
   assert.doesNotMatch(html, /href="[^"]*(?:apps\.apple|play\.google)/, 'Unconfigured app-store CTAs must remain hidden');
   for (const match of html.matchAll(/href="(mailto:[^"]+)"/g)) assert.equal(match[1], 'mailto:ginhawa.support@gmail.com', 'Only the app support email is approved');
   for (const match of html.matchAll(/\b(?:src|href|poster)="([^"<>]+)"/g)) {
@@ -35,6 +35,16 @@ const home = await readFile(join(root, 'index.html'), 'utf8');
 assert.match(home, /<section[^>]+id="team"/, 'Homepage needs the team section');
 for (const name of ['Kenneth Reyes', 'Julius Linel Patio', 'John Miguel Gutierrez', 'Jhon Leoniel Carnites']) assert.ok(home.includes(name), `Team member missing: ${name}`);
 assert.match(home, /href="https:\/\/github\.com\/Ishidd"/, 'Lead developer GitHub link missing');
+const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+assert.ok(ld.length >= 1, 'Homepage needs JSON-LD');
+const app = ld.flat().find(item => item['@type'] === 'MobileApplication');
+assert.equal(app?.author?.name, 'Kenneth Reyes');
+assert.deepEqual(app.author.sameAs, ['https://github.com/Ishidd']);
+assert.deepEqual(app.contributor.map(person => person.name), ['Julius Linel Patio', 'John Miguel Gutierrez', 'Jhon Leoniel Carnites']);
+assert.match(home, /<title>[^<]*Student[^<]*STI College Caloocan[^<]*<\/title>/, 'Title needs student search words');
+assert.doesNotMatch(home, /therapy|diagnos(?:e|is) your/i);
+assert.doesNotMatch(home, /—/, 'No em dashes in homepage copy');
+await stat(join(root, 'sitemap.xml'));
 for (const path of built.filter(file => ['.js', '.html', '.css', '.json'].includes(extname(file)))) {
   const text = await readFile(path, 'utf8');
   assert.doesNotMatch(text, /-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/);
