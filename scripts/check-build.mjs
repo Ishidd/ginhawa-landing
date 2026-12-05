@@ -54,6 +54,12 @@ assert.match(app.keywords, /stress app, stress check app, stress check app PH/, 
 assert.doesNotMatch(home, /therapy|diagnos(?:e|is) your/i);
 assert.doesNotMatch(home, /—/, 'No em dashes in homepage copy');
 await stat(join(root, 'sitemap.xml'));
+const questionnaires = await readFile(join(root, 'stress-questionnaires', 'index.html'), 'utf8');
+for (const name of ['PSS-10', 'Kessler K6', 'PSQ-20', 'Cohen', 'Kessler, R. C.', 'Fliege']) assert.ok(questionnaires.includes(name), `Questionnaires page missing: ${name}`);
+assert.match(questionnaires, /name="description" content="[^"]*PSS-10 app[^"]*K6 app[^"]*PSQ-20 app/, 'Questionnaires page needs its app keywords');
+assert.doesNotMatch(questionnaires, /—/, 'No em dashes on the questionnaires page');
+assert.ok(home.includes('href="/stress-questionnaires/"'), 'Footer and homepage link the questionnaires page');
+assert.ok((await readFile(join(root, 'sitemap.xml'), 'utf8')).includes('/stress-questionnaires/'), 'Sitemap lists the questionnaires page');
 for (const match of home.matchAll(/<meta (?:property|name)="(?:og|twitter):(?:image|url)" content="([^"]*)"/g)) assert.match(match[1], /^https:\/\//, 'Social preview URLs must be absolute');
 for (const path of built.filter(file => ['.js', '.html', '.css', '.json'].includes(extname(file)))) {
   const text = await readFile(path, 'utf8');

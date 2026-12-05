@@ -1,0 +1,51 @@
+---
+import InfoLayout from '../layouts/InfoLayout.astro';
+const sections = [
+  {title: 'Why validated questionnaires', id: 'why-validated'},
+  {title: 'PSS-10', id: 'pss-10'},
+  {title: 'Kessler K6', id: 'k6'},
+  {title: 'PSQ-20', id: 'psq-20'},
+  {title: 'Reading your result', id: 'reading-results'},
+  {title: 'References', id: 'references'},
+];
+---
+<InfoLayout title="Validated stress questionnaires: PSS-10, K6 and PSQ-20" sections={sections} description="ginhawa is a PSS-10 app, Kessler K6 app and PSQ-20 app for students in the PH. Learn what each validated stress questionnaire measures, how it is scored, and where it comes from.">
+  <Fragment slot="heading">Validated stress questionnaires: <span class="nowrap">PSS-10</span>, K6 and <span class="nowrap">PSQ-20</span></Fragment>
+  <p>ginhawa does not invent its own stress test. Its self-assessments use three established questionnaires from published psychological research: the Perceived Stress Scale (PSS-10), the Kessler Psychological Distress Scale (K6), and the Perceived Stress Questionnaire (PSQ-20). This page explains what each one measures, how it works, and how ginhawa scores it.</p>
+
+  <h2 id="why-validated">Why validated questionnaires</h2>
+  <p>A validated questionnaire has been tested in research to check that it measures what it claims to measure and gives consistent results. Each questionnaire below was published in a peer-reviewed journal and has been studied in many groups of people, including students. Using them means your result is based on a recognised method rather than on questions written for the app.</p>
+  <p>They are self-report tools. Your answers describe how you have felt recently, so the result supports self-awareness. It is never a diagnosis.</p>
+
+  <h2 id="pss-10">PSS-10: Perceived Stress Scale</h2>
+  <p><strong>What it measures:</strong> how unpredictable, uncontrollable and overloaded your life has felt during the last month.</p>
+  <p><strong>Where it comes from:</strong> developed by psychologist Sheldon Cohen and colleagues in 1983. The 10-question version followed in 1988 and is one of the most widely used stress measures in research.</p>
+  <p><strong>How it works:</strong> 10 questions, such as how often you felt unable to control the important things in your life. Each answer ranges from 0 (never) to 4 (very often). Four positively worded questions are reverse-scored, so the total runs from 0 to 40.</p>
+  <p><strong>How ginhawa scores it:</strong> 0 to 13 is low stress, 14 to 26 is moderate stress, and 27 to 40 is high stress.</p>
+
+  <h2 id="k6">Kessler K6: Psychological Distress Scale</h2>
+  <p><strong>What it measures:</strong> general psychological distress, such as feeling nervous, hopeless, restless or worthless, during the past 30 days.</p>
+  <p><strong>Where it comes from:</strong> developed by Ronald Kessler and colleagues and published in 2002 as a short screening scale. It is used in national health surveys in several countries.</p>
+  <p><strong>How it works:</strong> 6 questions, each answered from 0 (none of the time) to 4 (all of the time), for a total from 0 to 24.</p>
+  <p><strong>How ginhawa scores it:</strong> 0 to 7 is low distress, 8 to 12 is moderate distress, and 13 to 24 is high distress. In research, a score of 13 or more is commonly used to flag serious psychological distress.</p>
+
+  <h2 id="psq-20">PSQ-20: Perceived Stress Questionnaire</h2>
+  <p><strong>What it measures:</strong> your experience of stress during the last 4 weeks across four areas: worries, tension, joy (scored in reverse) and demands.</p>
+  <p><strong>Where it comes from:</strong> the original Perceived Stress Questionnaire was developed by Susan Levenstein and colleagues in 1993. Herbert Fliege and colleagues validated the shorter 20-question version in 2005.</p>
+  <p><strong>How it works:</strong> 20 statements, such as feeling under pressure from deadlines. Each answer ranges from 1 (almost never) to 4 (usually), for a total from 20 to 80.</p>
+  <p><strong>How ginhawa scores it:</strong> 20 to 37 is low, 38 to 47 is moderate, and 48 to 80 is high.</p>
+
+  <h2 id="reading-results">Reading your result</h2>
+  <p>Your result is a snapshot of how the past few weeks have felt, not a label. Scores change with exams, deadlines, sleep and life events, so retaking a questionnaire later can show how things are shifting. ginhawa uses your level to suggest small, practical next steps, and the optional AI guidance can add your stress factors and mood for more context.</p>
+  <p>If a result worries you, talk to someone you trust or your college guidance team. See <a href="/support-resources/">support resources</a> and the <a href="/disclaimer/">mental health disclaimer</a>.</p>
+
+  <h2 id="references">References</h2>
+  <ul class="questionnaire-references">
+    <li>Cohen, S., Kamarck, T., &amp; Mermelstein, R. (1983). A global measure of perceived stress. <em>Journal of Health and Social Behavior, 24</em>(4), 385-396.</li>
+    <li>Cohen, S., &amp; Williamson, G. (1988). Perceived stress in a probability sample of the United States. In S. Spacapan &amp; S. Oskamp (Eds.), <em>The social psychology of health</em>. Sage.</li>
+    <li>Kessler, R. C., Andrews, G., Colpe, L. J., et al. (2002). Short screening scales to monitor population prevalences and trends in non-specific psychological distress. <em>Psychological Medicine, 32</em>(6), 959-976.</li>
+    <li>Levenstein, S., Prantera, C., Varvo, V., et al. (1993). Development of the Perceived Stress Questionnaire: a new tool for psychosomatic research. <em>Journal of Psychosomatic Research, 37</em>(1), 19-32.</li>
+    <li>Fliege, H., Rose, M., Arck, P., et al. (2005). The Perceived Stress Questionnaire (PSQ) reconsidered: validation and reference values from different clinical and healthy adult samples. <em>Psychosomatic Medicine, 67</em>(1), 78-88.</li>
+  </ul>
+  <a class="text-link" href="/#why">Back to ginhawa <span aria-hidden="true">↗</span></a>
+</InfoLayout>
