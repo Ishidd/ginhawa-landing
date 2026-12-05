@@ -33,7 +33,7 @@ for (const page of pages) {
 }
 const home = await readFile(join(root, 'index.html'), 'utf8');
 assert.match(home, /<section[^>]+id="team"/, 'Homepage needs the team section');
-for (const name of ['Kenneth Reyes', 'Julius Linel Patio', 'John Miguel Gutierrez', 'Jhon Leoniel Carnites']) assert.ok(home.includes(name), `Team member missing: ${name}`);
+for (const name of ['Kenneth Terrado Reyes', 'Julius Linel Patio', 'John Miguel Gutierrez', 'Jhon Leoniel Carnites']) assert.ok(home.includes(name), `Team member missing: ${name}`);
 assert.match(home, /href="https:\/\/github\.com\/Ishidd"/, 'Lead developer GitHub link missing');
 assert.ok(home.indexOf('id="team"') < home.indexOf('id="faq"'), 'Team section must come before the FAQ');
 assert.match(home, /<h2 id="faq-title"><em>FAQs<\/em><\/h2>/, 'FAQ heading should read FAQs in the accent color');
@@ -46,7 +46,7 @@ for (const label of ['01 · Our purpose', '02 · Meet Chika', '03 · The experie
 const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 assert.ok(ld.length >= 1, 'Homepage needs JSON-LD');
 const app = ld.flat().find(item => item['@type'] === 'MobileApplication');
-assert.equal(app?.author?.name, 'Kenneth Reyes');
+assert.equal(app?.author?.name, 'Kenneth Terrado Reyes');
 assert.deepEqual(app.author.sameAs, ['https://github.com/Ishidd']);
 assert.deepEqual(app.contributor.map(person => person.name), ['Julius Linel Patio', 'John Miguel Gutierrez', 'Jhon Leoniel Carnites']);
 assert.match(home, /<title>[^<]*Stress Check App PH[^<]*Student[^<]*STI College Caloocan[^<]*<\/title>/, 'Title needs student search words');
