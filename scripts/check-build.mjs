@@ -31,6 +31,10 @@ for (const page of pages) {
     checked++;
   }
 }
+const home = await readFile(join(root, 'index.html'), 'utf8');
+assert.match(home, /<section[^>]+id="team"/, 'Homepage needs the team section');
+for (const name of ['Kenneth Reyes', 'Julius Linel Patio', 'John Miguel Gutierrez', 'Jhon Leoniel Carnites']) assert.ok(home.includes(name), `Team member missing: ${name}`);
+assert.match(home, /href="https:\/\/github\.com\/Ishidd"/, 'Lead developer GitHub link missing');
 for (const path of built.filter(file => ['.js', '.html', '.css', '.json'].includes(extname(file)))) {
   const text = await readFile(path, 'utf8');
   assert.doesNotMatch(text, /-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/);

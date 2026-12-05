@@ -1,0 +1,19 @@
+---
+import { team } from '../data/team';
+const [lead, ...members] = team;
+const initials = (name: string) => name.split(' ').map(part => part[0]).filter((_, i, all) => i === 0 || i === all.length - 1).join('');
+---
+<section class="team section wrap" id="team" aria-labelledby="team-title">
+  <div class="team-heading reveal"><h2 id="team-title">Built by students, <em>for students.</em></h2><p>ginhawa is a BSCS capstone project by four students at STI College Caloocan.</p></div>
+  <ul class="team-list" role="list">
+    <li class="team-card team-lead reveal">
+      <span class="team-monogram" aria-hidden="true">{initials(lead.name)}</span>
+      <div><h3>{lead.name}</h3><p>{lead.role}</p></div>
+      {lead.github && <a class="text-link team-link" href={lead.github} rel="me noopener" target="_blank" aria-label={`${lead.name} on GitHub (opens in a new tab)`}>GitHub <span aria-hidden="true">↗</span></a>}
+    </li>
+    {members.map(member => <li class="team-card reveal">
+      <span class="team-monogram" aria-hidden="true">{initials(member.name)}</span>
+      <div><h3>{member.name}</h3><p>{member.role}</p></div>
+    </li>)}
+  </ul>
+</section>
