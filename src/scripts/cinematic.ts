@@ -211,8 +211,8 @@ const heroPhone = document.querySelector<HTMLElement>('.hero-phone')!;
 let pathLength = 0;
 let mainTop = 0;
 let startY = 0;
-// Chika merges into each chapter at its label and emerges below its content.
-let chapters: {merge:number; emerge:number; label:HTMLElement}[] = [];
+// Each chapter: its dot (label height) and the bottom of its content.
+let chapters: {dot:number; end:number}[] = [];
 let scrollFrame = 0;
 let measureFrame = 0;
 let tiltX = 0, tiltY = 0;
@@ -241,7 +241,6 @@ function measure() {
     pathLength = 0;
     chapters = [];
     journey.classList.remove('is-measured');
-    document.querySelectorAll('.eyebrow.is-merged').forEach(label => label.classList.remove('is-merged'));
     return;
   }
   // Layout offsets ignore reveal transforms, so the route stays still as text enters.
@@ -263,7 +262,7 @@ function measure() {
   chapters = sections.slice(1, -1).map(section => {
     const label = section.querySelector<HTMLElement>('.eyebrow')!;
     const box = layoutBox(label);
-    return {merge: box.y + box.height / 2, emerge: contentBottom(section) + 24, label};
+    return {dot: box.y + box.height / 2, end: contentBottom(section) + 24};
   });
   // Final swing: below the team cards, across the open space, landing centred on FAQs.
   const heading = sections[sections.length - 1].querySelector<HTMLElement>('h2')!;
@@ -272,7 +271,7 @@ function measure() {
   const textBox = text.getBoundingClientRect();
   const endX = textBox.left - main.getBoundingClientRect().left + textBox.width / 2;
   const endY = layoutBox(heading).y - 44;
-  const turnY = chapters[chapters.length - 1].emerge;
+  const turnY = chapters[chapters.length - 1].end;
   const d = `M ${x} ${startY} V ${turnY} C ${x} ${endY - 20}, ${endX} ${turnY + 10}, ${endX} ${endY}`;
   journey.style.height = `${endY + 40}px`;
   journey.setAttribute('viewBox', `0 0 ${pageWidth} ${endY + 40}`);
@@ -282,7 +281,7 @@ function measure() {
   path.style.strokeDasharray = String(pathLength);
   nodes.forEach((node, i) => {
     node.setAttribute('cx', String(x));
-    node.setAttribute('cy', String(chapters[i].merge));
+    node.setAttribute('cy', String(chapters[i].dot));
   });
   journey.classList.add('is-measured');
   // A resize or disclosure changes the route itself; remap in place rather than
@@ -297,22 +296,9 @@ function measure() {
 function paintJourney() {
   path.style.strokeDashoffset = String(pathLength - drawnDistance);
   const point = path.getPointAtLength(drawnDistance);
-  // Chika shrinks into a chapter as she reaches its label, hides while it is read,
-  // and grows back in below its content. She stays once she lands on FAQ.
-  const fade = 48;
-  let presence = clamp((point.y - startY) / fade, 0, 1);
-  for (const chapter of chapters) {
-    const outside = point.y < chapter.merge ? chapter.merge - point.y : point.y > chapter.emerge ? point.y - chapter.emerge : 0;
-    presence = Math.min(presence, clamp(outside / fade, 0, 1));
-  }
-  tip.setAttribute('transform', `translate(${point.x} ${point.y}) scale(${(.4 + .6 * presence).toFixed(3)})`);
-  tip.style.opacity = String(presence);
-  // The chapter Chika last merged into glows, and so does its dot on the spine.
-  const merged = chapters.filter(chapter => drawnDistance > 0 && point.y >= chapter.merge - .5).pop();
-  chapters.forEach((chapter, i) => {
-    chapter.label.classList.toggle('is-merged', chapter === merged);
-    nodes[i].classList.toggle('is-read', drawnDistance > 0 && point.y >= chapter.merge - .5);
-  });
+  tip.setAttribute('transform', `translate(${point.x} ${point.y})`);
+  // Each chapter's dot fills once Chika has passed it.
+  chapters.forEach((chapter, i) => nodes[i].classList.toggle('is-read', drawnDistance > 0 && point.y >= chapter.dot - .5));
 }
 
 function easeJourney(now: number) {

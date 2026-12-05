@@ -32,8 +32,6 @@ body::after{content:'';position:fixed;inset:0;background:url('/assets/grain.png'
 .journey-draw{stroke:var(--mint);stroke-opacity:.65}
 .journey-node{fill:var(--bg);stroke:var(--mint);stroke-opacity:.35;stroke-width:1.5;transition:fill .4s ease,stroke-opacity .4s ease}
 .journey-node.is-read{fill:var(--mint);stroke-opacity:1}
-.eyebrow{transition:text-shadow .5s ease}
-.eyebrow.is-merged{text-shadow:0 0 14px #b3e4bd99}
 .journey-tip{filter:drop-shadow(0 5px 6px #0009)}
 .faq{padding-block:65px 140px;display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
 .faq-heading p{font-size:14px;max-width:260px}
