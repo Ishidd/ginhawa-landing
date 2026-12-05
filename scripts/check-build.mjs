@@ -38,6 +38,9 @@ assert.match(home, /href="https:\/\/github\.com\/Ishidd"/, 'Lead developer GitHu
 assert.ok(home.indexOf('id="team"') < home.indexOf('id="faq"'), 'Team section must come before the FAQ');
 assert.match(home, /<h2 id="faq-title"><em>FAQs<\/em><\/h2>/, 'FAQ heading should read FAQs in the accent color');
 assert.ok(home.includes('Can I download ginhawa now?'), 'FAQ uses the lowercase brand name');
+assert.ok(home.indexOf('id="faq"') < home.indexOf('id="download"'), 'Get started panel must come after the FAQ');
+assert.ok(!home.includes('for a calmer day.</em>'), 'Old download section must be gone');
+for (const label of ['01 · Our purpose', '02 · Meet Chika', '03 · The experience', '04 · AI guidance']) assert.ok(home.includes(label), `Chapter label missing: ${label}`);
 const ld = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 assert.ok(ld.length >= 1, 'Homepage needs JSON-LD');
 const app = ld.flat().find(item => item['@type'] === 'MobileApplication');

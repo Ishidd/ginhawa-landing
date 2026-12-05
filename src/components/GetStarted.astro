@@ -1,0 +1,40 @@
+---
+import { androidRelease } from '../data/showcase';
+import { supportEmail, supportMailto, crisisContact } from '../data/contacts';
+---
+<section class="get-started section wrap" id="download" aria-labelledby="download-title">
+  <div class="get-started-panel">
+    <div class="get-started-heading reveal">
+      <p class="eyebrow">Get started</p>
+      <h2 id="download-title">Ready when <em>you are.</em></h2>
+      <p>A calmer day starts with one check-in.</p>
+    </div>
+    <ul class="get-started-cards" role="list">
+      <li class="get-started-card reveal">
+        <span class="get-started-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5" /></svg></span>
+        <h3>Android app</h3>
+        {androidRelease ? <>
+          <p>Version {androidRelease.version}, from this official website.</p>
+          <a class="text-link" href={androidRelease.url}>Download for Android <span aria-hidden="true">↓</span></a>
+          <a class="get-started-qr" href="/download-qr.png" download="ginhawa-android-qr.png" aria-label="Save the ginhawa Android download QR code"><img src="/download-qr.png" width="112" height="112" alt="Scan to download the ginhawa Android APK" loading="lazy" /><span>Scan to download · Tap to save</span></a>
+        </> : <>
+          <p>The Android download is coming soon.</p>
+          <a class="text-link" href="#explore">Explore the app <span aria-hidden="true">↗</span></a>
+        </>}
+      </li>
+      <li class="get-started-card reveal">
+        <span class="get-started-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg></span>
+        <h3>Contact the team</h3>
+        <p>Questions about ginhawa or your account? Send us an email.</p>
+        <a class="text-link" href={supportMailto}>{supportEmail} <span aria-hidden="true">↗</span></a>
+      </li>
+      <li class="get-started-card reveal">
+        <span class="get-started-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg></span>
+        <h3>Need help now?</h3>
+        <p>If you are in crisis, call the {crisisContact.name}, available 24/7.</p>
+        <a class="text-link" href={crisisContact.href}>{crisisContact.phone} <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/support-resources/">More support resources <span aria-hidden="true">↗</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
