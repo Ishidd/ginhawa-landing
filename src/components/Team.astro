@@ -7,7 +7,7 @@ import { team } from '../data/team';
     <h2 id="team-title">The people behind <em>ginhawa.</em></h2>
     <p>A team of BSCS students at STI College Caloocan building a calmer space for student wellbeing.</p>
   </div>
-  <ul class="team-list" role="list">
+  <ul class="team-list" role="list" data-route-clear>
     {team.map(member => <li class="team-card reveal">
       {member.photo
         ? <img class="team-avatar" src={member.photo} alt={`Portrait of ${member.name}`} width="104" height="104" loading="lazy" />

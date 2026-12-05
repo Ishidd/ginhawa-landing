@@ -282,8 +282,14 @@ function measure() {
   for (let i = 0; i < sections.length - 1; i++) {
     const boundary = boxes[i + 1].y;
     const previous = points[points.length - 1];
-    const departureY = Math.max(previous.y + 12, boundary - 64);
-    const arrivalY = Math.min(stops[i + 1].y - 12, boundary + 56);
+    // Long crossings get more height, so turns read as gentle diagonals, not sideways dashes.
+    const reach = Math.max(mobile ? 90 : 140, Math.abs(corridors[i + 1] - corridors[i]) * .35);
+    // Full-width blocks (the team cards) must be cleared before the route turns across them.
+    const clear = sections[i].querySelector<HTMLElement>('[data-route-clear]');
+    const clearY = clear ? layoutBox(clear).y + clear.offsetHeight + 24 : 0;
+    const departureY = Math.max(previous.y + 12, boundary - reach, clearY);
+    // The final turn lands with a short straight drop, so Chika rests upright on FAQs.
+    const arrivalY = Math.min(stops[i + 1].y - (i === sections.length - 2 ? 40 : 12), boundary + reach);
     points.push({x: corridors[i], y: departureY});
     points.push({x: corridors[i + 1], y: arrivalY});
     points.push(stops[i + 1]);
@@ -291,7 +297,8 @@ function measure() {
   let previous = points[0];
   let d = `M ${previous.x} ${previous.y}`;
   for (const point of points.slice(1)) {
-    const dy = (point.y - previous.y) * .45;
+    // Tighter handles on crossings: a short rounded corner, then a straight diagonal.
+    const dy = (point.y - previous.y) * (point.x === previous.x ? .45 : .32);
     d += ` C ${previous.x} ${previous.y + dy}, ${point.x} ${point.y - dy}, ${point.x} ${point.y}`;
     previous = point;
   }
@@ -323,7 +330,11 @@ function measure() {
 function paintJourney() {
   path.style.strokeDashoffset = String(pathLength - drawnDistance);
   const point = path.getPointAtLength(drawnDistance);
-  tip.setAttribute('transform', `translate(${point.x} ${point.y})`);
+  // Chika's chin points along the route (0deg = straight down), capped so she never lies sideways.
+  const behind = path.getPointAtLength(Math.max(0, drawnDistance - 30));
+  const ahead = path.getPointAtLength(Math.min(pathLength, drawnDistance + 30));
+  const lean = clamp(-Math.atan2(ahead.x - behind.x, ahead.y - behind.y) * 180 / Math.PI, -40, 40);
+  tip.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${lean.toFixed(1)})`);
   tip.style.opacity = journeyStarted ? '1' : '0';
   nodes.forEach((node, i) => node.classList.toggle('is-read', journeyStarted && drawnDistance >= stopDistances[i]));
 }
