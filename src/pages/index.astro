@@ -13,8 +13,7 @@ import { apkUrl } from '../data/showcase';
 import { team } from '../data/team';
 const title = 'ginhawa | Stress Check App PH for Students - STI College Caloocan';
 const description = 'ginhawa is a stress check app for students in the PH, built at STI College Caloocan. A stress app to take a stress check, log your daily mood, and get small, guided steps toward a calmer day.';
-// SITE_URL is not set in vercel.json, so fall back to the production address for canonical, social previews and JSON-LD.
-const siteUrl = Astro.site?.href ?? 'https://ginhawa-ph.vercel.app/';
+const siteUrl = Astro.site!.href;
 const person = ({ name, role, github, photo }: (typeof team)[number]) => ({ '@type': 'Person', name, jobTitle: role, ...(github && { sameAs: [github] }), ...(photo && { image: new URL(photo, siteUrl).href }) });
 const [lead, ...contributors] = team;
 const structuredData = [
