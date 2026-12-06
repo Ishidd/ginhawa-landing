@@ -30,3 +30,12 @@ Thumbs.db
 .vscode/
 .idea/
 .vercel
+
+# Local docs and dev-only tooling (not needed for production)
+DESIGN.md
+PRODUCT.md
+VERIFICATION.md
+docs/
+start.ps1
+scripts/generate-social-preview.py
+scripts/verify-deletion-preview.mjs
