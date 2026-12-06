@@ -507,3 +507,8 @@ body::after{content:'';position:fixed;inset:0;background:url('/assets/grain.png'
 @media(max-width:1100px){.about-team{grid-template-columns:repeat(2,1fr)}.about-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.about-intro{font-size:15px!important}.about-stats{margin-top:32px;gap:10px}.about-stats li{padding:18px}.about-stats strong{font-size:22px}.about-stats span{font-size:12px}.about-pair{grid-template-columns:1fr;margin-top:64px;gap:14px}.about-panel{padding:26px}.about-section{margin-top:80px}.about-team{grid-template-columns:1fr;gap:14px}.about-address{padding:24px}.about-map{height:300px}.about-close{margin-top:80px;padding:44px 0 8px}}
 @media(max-width:760px){.about-team li{display:grid;grid-template-columns:72px 1fr;column-gap:16px;align-items:center;padding:16px 16px 20px}.about-team img,.about-portrait-empty{grid-row:span 2;width:72px;margin:0}.about-portrait-empty svg{width:32px;height:32px}.about-team h3{align-self:end;font-size:17px}.info-page .about-team .about-role{align-self:start}.info-page .about-team p:not(.about-role),.about-github{grid-column:1/-1}.about-github{justify-self:start}.info-page .about-team p:not(.about-role){margin-top:16px}}
+/* Footer with four columns */
+.footer .footer-columns{grid-template-columns:.75fr .7fr 1.3fr 1fr}
+@media(min-width:761px) and (max-width:1100px){.footer .footer-columns{grid-template-columns:.7fr .7fr 1.4fr 1fr;gap:18px}}
+@media(max-width:760px){.footer .footer-columns{grid-template-columns:1fr 1fr}.footer .footer-columns>div:nth-child(3){grid-column:1/-1}}
+@media(max-width:360px){.footer .footer-columns{grid-template-columns:1fr}.footer .footer-columns>div:nth-child(3){grid-column:auto}}
