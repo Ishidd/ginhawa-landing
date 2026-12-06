@@ -30,7 +30,7 @@ for position, text, size, color, display in [
     ((65, 334), 'at a time.', 65, '#b3e4bd', True),
     ((68, 454), 'Understand your stress.', 23, '#c1ccdf', False),
     ((68, 489), 'Find small steps toward a calmer day.', 23, '#c1ccdf', False),
-    ((68, 567), 'ginhawa-ph.vercel.app', 18, '#8fa8bb', False),
+    ((68, 567), 'ginhawa.app', 18, '#8fa8bb', False),
 ]:
     draw.text(position, text, font=font(size, display), fill=color)
 

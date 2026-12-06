@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ginhawa-ph.vercel.app/sitemap.xml
+Sitemap: https://ginhawa.app/sitemap.xml

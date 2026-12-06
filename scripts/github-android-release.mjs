@@ -8,7 +8,7 @@ import { publicAndroidRelease } from '../src/data/android-release.mjs';
 
 const repository = 'Ishidd/ginhawa-landing';
 const tagPattern = /^android-v(\d+\.\d+\.\d+)-(\d+)$/;
-export const liveManifestUrl = 'https://ginhawa-ph.vercel.app/android-release.json';
+export const liveManifestUrl = 'https://ginhawa.app/android-release.json';
 export function buildNumber(release) {
   const build = Number(release.version.match(/\((\d+)\)$/)?.[1]);
   assert.ok(Number.isSafeInteger(build) && build > 0 && build <= 2100000000, 'Invalid Android build number');

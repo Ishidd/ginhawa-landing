@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   output: 'static',
-  site: process.env.SITE_URL || 'https://ginhawa-ph.vercel.app',
+  site: process.env.SITE_URL || 'https://ginhawa.app',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   vite: {
